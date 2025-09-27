@@ -177,3 +177,11 @@ export const defaultArticleState = {
 };
 
 export type ArticleStateType = typeof defaultArticleState;
+
+export const formSpacingArr: string[] = [
+	'4px',
+	'24px',
+	'50px',
+	'90px',
+	'207px',
+];

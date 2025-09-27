@@ -1,8 +1,9 @@
-import { OptionType } from 'src/constants/articleProps';
+import { formSpacingArr, OptionType } from 'src/constants/articleProps';
 import { Text } from 'src/ui/text';
 import { Option } from './Option';
 
 import styles from './RadioGroup.module.scss';
+import { Spacing } from '../spacing';
 
 type RadioGroupProps = {
 	name: string;
@@ -24,6 +25,7 @@ export const RadioGroup = (props: RadioGroupProps) => {
 					<Text weight={800} size={12} uppercase>
 						{title}
 					</Text>
+					<Spacing height={formSpacingArr[0]}></Spacing>
 				</>
 			)}
 			<div className={styles.group}>
