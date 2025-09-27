@@ -18,6 +18,7 @@ import { OnClick } from 'src/ui/arrow-button/ArrowButton';
 import { RadioGroup } from 'src/ui/radio-group';
 import { Separator } from 'src/ui/separator';
 import { Spacing } from 'src/ui/spacing';
+import clsx from 'clsx';
 
 type ArticleParamsFormProps = {
 	defaultArticleState: ArticleStateType;
@@ -30,39 +31,39 @@ export const ArticleParamsForm = ({
 	articleState,
 	setArticleState,
 }: ArticleParamsFormProps) => {
-	const [isOpen, setIsOpen] = useState(false);
+	const [isFormOpen, setIsFormOpen] = useState(false);
 	const [localArticleState, setLocalArticleState] = useState({
 		...articleState,
 	});
 	const toggleOpen = () => {
-		setIsOpen(!isOpen);
+		setIsFormOpen(!isFormOpen);
 		setLocalArticleState({ ...articleState });
 	};
 	const containerElement = useRef<HTMLElement | null>(null);
 
 	useLayoutEffect(() => {
-		if (isOpen) {
-			containerElement.current?.classList.add(styles.container_open);
-		} else {
-			containerElement.current?.classList.remove(styles.container_open);
+		if (containerElement.current) {
+			containerElement.current.className = clsx(styles.container, {
+				[styles.container_open]: isFormOpen,
+			});
 		}
-	}, [isOpen]);
+	}, [isFormOpen]);
 
 	useEffect(() => {
 		const handleClick = (e: MouseEvent) => {
 			if (!e.composedPath().some((el) => el == containerElement.current)) {
-				setIsOpen(false);
+				setIsFormOpen(false);
 			}
 		};
 
-		if (isOpen) {
+		if (isFormOpen) {
 			document.addEventListener('click', handleClick);
 		} else {
 			document.removeEventListener('click', handleClick);
 		}
 
 		return () => document.removeEventListener('click', handleClick);
-	}, [isOpen]);
+	}, [isFormOpen]);
 
 	const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
@@ -86,7 +87,7 @@ export const ArticleParamsForm = ({
 
 	return (
 		<>
-			<ArrowButton isOpen={isOpen} onClick={arrowClick} />
+			<ArrowButton isOpen={isFormOpen} onClick={arrowClick} />
 			<aside ref={containerElement} className={styles.container}>
 				<form
 					className={styles.form}
